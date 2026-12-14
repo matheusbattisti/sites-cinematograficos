@@ -74,6 +74,9 @@ Leia `references/site.md` antes de escrever código. O resumo:
   explodida, não tem desmontagem. Nunca finja um estado com imagem esticada.
 - Imagens em webp, carregadas antes de a seção aparecer. Tudo com `scrub`, para
   voltar quando a pessoa rola para cima.
+- Rolagem curta: cada seção presa com no máximo 2 telas de rolagem e a página
+  inteira com umas 10 telas. A cada passo de roda alguma coisa muda; nada de
+  trecho em que se rola e a tela fica parada.
 - No fim, rode `npm run build` e só diga que terminou se passou sem erro.
 
 ## Etapa 3 · Acabamento
@@ -87,6 +90,7 @@ aparecer. Os defeitos que mais acontecem:
 - borda do retângulo da foto aparecendo sobre o fundo da página;
 - texto de uma tela aparecendo por cima da outra no trecho horizontal;
 - área em branco grande entre duas seções;
+- rolagem longa demais (mais de umas 10 telas, seção presa passando de 2 telas, trecho em que se rola e nada muda);
 - texto escuro em cima de fundo escuro.
 
 Diga à pessoa o que corrigiu e o que ficou de fora, com a razão.

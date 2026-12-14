@@ -5,6 +5,20 @@ plugin uma vez (`gsap.registerPlugin(ScrollTrigger)`) e crie as animações dent
 de `useGSAP` ou de um `useEffect` com `gsap.context`, limpando ao desmontar.
 Componentes com GSAP são `"use client"`.
 
+## Tamanho da rolagem (vale para todas as seções)
+
+Rolagem demais cansa: a pessoa gira a roda e nada acontece. Regra:
+
+- A página inteira tem no máximo umas 10 telas de altura: do topo ao fim, uns 80
+  a 100 passos de roda do mouse numa tela de 1600x900.
+- Seção presa: end: "+=150%" a "+=200%" (1,5 a 2 telas, uns 15 a 18 passos de
+  roda). Nunca passe de "+=250%". Use porcentagem da tela, não pixels fixos.
+- A cada passo de roda alguma coisa muda na tela. Nada de trecho em que se rola
+  e a imagem fica parada: a pausa no fim de uma animação é de no máximo 10% do
+  trecho da seção.
+- Se a seção tem muita coisa para mostrar (6 peças, 8 ângulos), acelere a
+  animação; não alongue a seção.
+
 ## As seções e como cada uma funciona
 
 ### 1. Abertura (camadas e o nome atrás do objeto)
@@ -19,7 +33,7 @@ Componentes com GSAP são `"use client"`.
 
 ### 2. Desmontagem (vista explodida)
 
-- Seção presa: `pin: true`, `end: "+=2800"` (uns 2.500 a 3.000 px de rolagem), `scrub: true`.
+- Seção presa: `pin: true`, `end: "+=200%"` (2 telas de rolagem, no máximo), `scrub: true`.
 - Cada peça é uma camada do tamanho do palco, já na posição aberta. No estado
   fechado, desloque cada uma com `yPercent` até encaixar em cima da base
   (meça nas imagens), e aumente o grupo (`scale` 1.4 a 1.5) para o objeto
@@ -27,11 +41,11 @@ Componentes com GSAP são `"use client"`.
 - Uma peça por vez, na ordem de cima para baixo. O rótulo de cada peça (nome e
   um número que faça sentido: peso, tamanho, capacidade) entra com uma linha
   fina até ela SÓ depois que a peça saiu do lugar.
-- Deixe um trecho parado no fim, com tudo aberto, para dar tempo de ler.
+- No fim, um respiro curto com tudo aberto (no máximo 10% do trecho), não uma tela inteira parada.
 
 ### 3. Giro
 
-- Seção presa, `scrub: true`, uns 3.000 px de rolagem.
+- Seção presa, `scrub: true`, `end: "+=200%"` no máximo: o giro inteiro em umas 2 telas.
 - Com 8 ângulos, troque a imagem pelo progresso. Com muitos quadros (24 a 36),
   desenhe num `<canvas>`: ache os dois quadros vizinhos do progresso e desenhe o
   de trás inteiro e o da frente com `globalAlpha` proporcional à distância. Assim
@@ -44,7 +58,7 @@ Componentes com GSAP são `"use client"`.
 
 ### 4. Troca de cor ou de hora
 
-- As variações empilhadas, cruzando a opacidade pela rolagem.
+- As variações empilhadas, cruzando a opacidade pela rolagem, numa seção presa só, com uns 60% de tela por variação (3 cores cabem em `"+=180%"`).
 - A cor de fundo da página e a cor do texto mudam junto (anime variáveis CSS no
   `body` ou no contêiner da seção).
 - O nome da cor ou a hora aparece grande ao lado e troca junto.
@@ -52,9 +66,9 @@ Componentes com GSAP são `"use client"`.
 ### 5. Trecho horizontal
 
 - Contêiner preso, e dentro dele uma faixa com N telas de `100vw` cada, movida
-  com `x: () => -(faixa.scrollWidth - innerWidth)`, `end: () => "+=" + faixa.scrollWidth`,
+  com `x: () => -(faixa.scrollWidth - innerWidth)`, `end: () => "+=" + (faixa.scrollWidth - innerWidth)`,
   `invalidateOnRefresh: true`.
-- Cada tela tem exatamente a largura da janela e só uma fica visível por vez.
+- Cada tela tem exatamente a largura da janela e só uma fica visível por vez. De 3 a 4 telas, não mais.
 
 ### 6. A ação no fim
 
@@ -73,5 +87,6 @@ Componentes com GSAP são `"use client"`.
 ## Antes de entregar
 
 - `npm run build` sem erro.
+- Rolagem medida: altura total da página em telas e passos de roda do topo ao fim (ver o tamanho acima).
 - Nenhum erro no console.
 - A ação do fim testada até o fim, inclusive depois de recarregar a página.
